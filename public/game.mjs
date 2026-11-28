@@ -1,5 +1,5 @@
 export const margins=Object.freeze([60,30,15]);
-export const speed=330;
+export const speed=350;
 export function errorFromNoon(angle){return Math.abs(((angle%360+540)%360)-180);}
 export function isHit(angle,stage){return errorFromNoon(angle)<=margins[stage];}
 export class Game {
