@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Game,isHit,errorFromNoon,margins,speed} from '../public/game.mjs';
+test('winning windows include both boundaries and wrap through noon',()=>{for(const [i,m] of margins.entries()){for(const a of [0,360,m,360-m])assert.equal(isHit(a,i),true);for(const a of [m+.01,360-m-.01,180])assert.equal(isHit(a,i),false);}assert.equal(errorFromNoon(-15),15);});
+test('only active clock moves and stopped clocks freeze',()=>{const g=new Game();g.press(0);g.tick(100);assert.deepEqual(g.angles,[209,180,180]);g.press(200);const first=g.angles[0];g.tick(300);assert.deepEqual(g.angles,[first,209,180]);g.press(400);const second=g.angles[1];g.tick(500);assert.deepEqual(g.angles,[first,second,209]);g.press(600);const last=[...g.angles];g.tick(1000);assert.deepEqual(g.angles,last);assert.equal(g.state,'finished');});
+test('perfect round and replay',()=>{const g=new Game();g.start(0);const t=180000/speed;g.press(t);g.press(t*2);g.press(t*3);assert.deepEqual(g.results,[true,true,true]);assert.equal(g.hits,3);g.press(t*4);assert.deepEqual(g.angles,[180,180,180]);assert.equal(g.stage,0);assert.deepEqual(g.results,[]);});
+test('misses still advance, reset clears state',()=>{const g=new Game();g.start(0);g.press(0);assert.deepEqual(g.results,[false]);assert.equal(g.stage,1);g.reset();assert.equal(g.state,'idle');assert.equal(g.hits,0);});

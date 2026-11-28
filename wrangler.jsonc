@@ -1,0 +1,6 @@
+{
+  "name": "stop-the-clock",
+  "compatibility_date": "2026-11-28",
+  "workers_dev": true,
+  "assets": { "directory": "./public" }
+}
