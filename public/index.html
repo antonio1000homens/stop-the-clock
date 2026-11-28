@@ -6,4 +6,10 @@
 <h2 id="message" aria-live="polite">Ready to play?</h2><p id="hint">One clock at a time. Stop each hand in the green zone.</p>
 <button id="action" type="button">START GAME</button><p class="keyboard">Press <kbd>Space</kbd> or tap the button</p>
 <button id="reset" type="button">Restart</button><p id="stats">Games won: 0 / 0</p>
+<section class="settings" aria-label="Game settings">
+<div class="speed-heading"><label for="speed">Clock speed</label><output id="speed-value" for="speed">350°/s · 1.03 s/rev</output></div>
+<input id="speed" type="range" min="100" max="720" step="10" value="350">
+<div class="speed-footer"><span>Slower</span><button id="speed-default" type="button">Reset speed</button><span>Faster</span></div>
+<p>Adjust between rounds. Your speed is saved on this device.</p>
+</section>
 </main><script type="module" src="./app.mjs"></script></body></html>

@@ -2,6 +2,10 @@
 
 A dependency-free fairground reaction game. Press Space or tap to start and stop one clock at a time. The winning windows are ±60°, ±30° and ±15° around noon. All three hits win the round.
 
+## Speed setting
+
+The player can adjust the speed between 100 and 720 degrees per second, in 10-degree increments. The default is 350°/s. The chosen speed is saved in browser local storage and cannot be changed during an active round. Reset speed restores the default. Future shared leaderboards should distinguish speed settings (or use a fixed ranked speed).
+
 ## Local development
 
 Serve public/ using any static web server, e.g. `python3 -m http.server 8000 --directory public`. Run `node --test` (Node 22+ recommended).
